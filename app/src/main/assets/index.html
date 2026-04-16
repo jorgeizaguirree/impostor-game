@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Impostor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Setup Screen -->
+        <div id="screen-setup" class="screen active">
+            <h1>El Impostor</h1>
+            <p>Añade a los jugadores para empezar.</p>
+            
+            <div class="player-input-container">
+                <input type="text" id="player-name-input" placeholder="Nombre del jugador" onkeypress="handleKeyPress(event)">
+                <button onclick="addPlayer()">Añadir</button>
+            </div>
+            
+            <ul id="players-list"></ul>
+            
+            <div class="settings">
+                <label>
+                    Nº de Impostores:
+                    <input type="number" id="impostors-count" value="1" min="1" max="5">
+                </label>
+            </div>
+            
+            <button class="btn-primary" onclick="startGame()" id="btn-start" disabled>Comenzar Juego</button>
+        </div>
+
+        <!-- Sharing Screen -->
+        <div id="screen-share" class="screen">
+            <h1>Repartir Roles</h1>
+            <p>Envía a cada jugador su rol en secreto. No pulses "Mostrar Impostor" hasta que todos estén listos.</p>
+            
+            <ul id="share-list"></ul>
+            
+            <div class="actions">
+                <button class="btn-danger" onclick="showImpostor()">Mostrar Impostor</button>
+                <button class="btn-secondary" onclick="resetGame()">Otra Partida</button>
+            </div>
+        </div>
+
+        <!-- Reveal Impostor Screen -->
+        <div id="screen-reveal" class="screen">
+            <h1>¡El Impostor es...!</h1>
+            <h2 id="impostor-names"></h2>
+            
+            <div class="word-reveal">
+                <p>La palabra secreta era:</p>
+                <h3 id="secret-word"></h3>
+            </div>
+            
+            <button class="btn-primary" onclick="resetGame()">Otra Partida</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
